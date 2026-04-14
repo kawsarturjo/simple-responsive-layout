@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Responsive layout</title>
+    <style>
+        .container>* {
+            background-color: goldenrod;
+            border: 3px solid rgb(67, 55, 0);
+            border-radius: 5px;
+        }
+        header{
+            grid-area: header;
+        }
+        nav{
+            grid-area: nav;
+        }
+        main{
+            grid-area: main;
+        }
+        #sidebar{
+            grid-area: sidebar;
+        }
+        #advertisement{
+            grid-area: advertisement;
+        }
+        footer{
+            grid-area: footer;
+        }
+        .container{
+            display: grid;
+            gap: 20px;
+            grid-template-areas: "header header header header"
+                                 "nav main main  sidebar"
+                                 "nav main main  advertisement"
+                                 "footer footer footer footer";
+        }
+
+        @media screen and (max-width:576px){
+            .container{
+                grid-template-areas: "header"
+                                     "nav"
+                                     "main"
+                                     "sidebar"
+                                     "advertisement"
+                                     "footer";
+            }
+            
+        }
+        @media screen and (min-width:576px) and (max-width:992px) {
+            .container{
+                grid-template-areas: "header header header header"
+                                     "nav nav nav nav"
+                                     "sidebar main main main"
+                                     "advertisement footer footer footer";
+            }
+        }
+
+    </style>
+</head>
+<body class="container">
+
+    <header>
+        <h3>The header</h3>
+    </header>
+
+    <nav>
+        <ul>
+            <li>Nav1</li>
+            <li>Nav2</li>
+            <li>Nav3</li>
+        </ul>
+    </nav>
+
+    <main>
+        <h2>Main article area</h2>
+        <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Impedit porro fuga ullam quod laborum temporibus sapiente magni omnis amet reiciendis?</p>
+    </main>
+
+    <aside id="sidebar">
+        <p>Sidebar</p>
+    </aside>
+
+    <aside id="advertisement">
+        <p>Advertisement</p>
+    </aside>
+
+    <footer>
+        <p>The footer</p>
+    </footer>
+
+</body>
+</html>
